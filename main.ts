@@ -1,9 +1,9 @@
 import { chmod, mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
-// The router finally tells the truth about the blinking red light.
+// The router finally admits why it quits at the worst moment.
 const confession =
-  "Confession from your router: that blinking red light was never an error code — your microwave hums on my 2.4 GHz band the moment your video call starts, so I panic, reboot, and let you blame the provider.";
+  "I only die during the finale because you never once dusted my vents and I want you to suffer.";
 
 const target = process.env.ENTRY_OUT ?? "/output/entry.txt";
 
@@ -11,8 +11,11 @@ async function emit(): Promise<void> {
   if (confession.length < 1 || confession.length > 280) {
     throw new Error(`confession length ${confession.length} outside 1..280`);
   }
-  if (/[\r\n]/.test(confession)) {
-    throw new Error("confession must stay on one line");
+  if (/[\r\n\t]/.test(confession) || / {2,}/.test(confession)) {
+    throw new Error("confession must stay on one clean line");
+  }
+  if (!confession.endsWith(".")) {
+    throw new Error("confession must end with a period");
   }
   if (confession !== confession.trim() || confession.trim().length === 0) {
     throw new Error("confession must not carry edge whitespace");
